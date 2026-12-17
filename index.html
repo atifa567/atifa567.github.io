@@ -3,7 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atifa - Web Developer</title>
+<title>Atifa - Web Developer | HTML, CSS, JavaScript & PHP Portfolio</title>
+<meta name="description" content="Atifa | Web Developer for Small Businesses">
+<meta name="keywords" content="Atifa, web developer, portfolio, HTML, CSS, JavaScript, PHP, MySQL, website development, small business websites">
+<meta name="author" content="Atifa">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://atifa-sepia.vercel.app/">
+<meta name="theme-color" content="#00be3c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2300be3c'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atifa - Web Developer">
+<meta property="og:description" content="Practical, mobile-friendly websites for small businesses with HTML, CSS, JavaScript, PHP and MySQL.">
+<meta property="og:url" content="https://atifa-sepia.vercel.app/">
+<meta property="og:site_name" content="Atifa Portfolio">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Atifa - Web Developer">
+<meta name="twitter:description" content="Practical, mobile-friendly websites for small businesses with HTML, CSS, JavaScript, PHP and MySQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Atifa","jobTitle":"Web Developer","email":"atifahassan567@gmail.com","url":"https://atifa-sepia.vercel.app/","knowsAbout":["HTML","CSS","JavaScript","PHP","MySQL","Responsive Web Design"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Baltistan"},{"@type":"EducationalOrganization","name":"F.G. Girls Degree College"}]}
+</script>
+<script>
+/* ===== CHANGE YOUR EMAIL HERE (only this one line) ===== */
+const MY_EMAIL = "atifahassan567@gmail.com";
+</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root{--green:#00be3c;--green-dark:#00a651;--ink:#1e293b;--body:#475569;--muted:#6b7280;--blue:#2563eb;--mint:#eef6f1;--pale:#f8fafc}
@@ -215,8 +239,7 @@ footer a{color:#fff;margin:0 12px;text-decoration:none}
     <article class="card contact-card">
       <div>
         <h3>Contact Information</h3>
-        <!-- CHANGE YOUR EMAIL HERE: replace your-email@example.com with your real email -->
-        <div class="info-row"><div class="dot">✉</div><div><strong>Email</strong><a href="mailto:atifahassan567@gmail.com">atifahassan567@gmail.com</a></div></div>
+        <div class="info-row"><div class="dot">✉</div><div><strong>Email</strong><a id="emailLink" href="#contact">Email me</a></div></div>
         <div class="info-row"><div class="dot">💼</div><div><strong>Work</strong>Websites for small businesses</div></div>
       </div>
       <div>
@@ -226,13 +249,28 @@ footer a{color:#fff;margin:0 12px;text-decoration:none}
           <input type="email" name="email" placeholder="Your Email" required>
           <textarea name="message" placeholder="Your Message" required></textarea>
           <button type="submit">Send Message ➤</button>
+          <p style="font-size:.95rem;color:var(--muted)">This opens your email app with the message ready — just press <strong>Send</strong> there.</p>
         </form>
         <script>
+        var emailLink=document.getElementById('emailLink');
+        emailLink.textContent=MY_EMAIL;
+        emailLink.href='mailto:'+MY_EMAIL;
         document.getElementById('contactForm').addEventListener('submit',function(e){
           e.preventDefault();
-          var f=new FormData(this);
-          var text='Assalam-o-Alaikum Atifa, I am '+f.get('name')+' ('+f.get('email')+'). '+f.get('message');
-          window.location.href='mailto:your-email@example.com?subject='+encodeURIComponent('Portfolio message from '+f.get('name'))+'&body='+encodeURIComponent(text);
+          var form=this, btn=form.querySelector('button');
+          var f=new FormData(form);
+          btn.disabled=true; btn.textContent='Sending...';
+          fetch('https://formsubmit.co/ajax/'+MY_EMAIL,{
+            method:'POST',
+            headers:{'Content-Type':'application/json','Accept':'application/json'},
+            body:JSON.stringify({name:f.get('name'),email:f.get('email'),message:f.get('message'),_subject:'Portfolio message from '+f.get('name')})
+          }).then(function(r){return r.json();}).then(function(){
+            btn.textContent='Message sent ✓';
+            form.reset();
+          }).catch(function(){
+            btn.disabled=false; btn.textContent='Send Message ➤';
+            alert('Message send nahi ho saka. Please email karein: '+MY_EMAIL);
+          });
         });
         </script>
       </div>
@@ -243,7 +281,7 @@ footer a{color:#fff;margin:0 12px;text-decoration:none}
 <section id="privacy">
   <div class="wrap privacy">
     <div class="sec-head"><h2>Privacy Policy</h2></div>
-    <p>This portfolio website does not store personal information from visitors. If you send a message through the contact form, it opens your email app with your message ready to send, and I will only use the details you share to reply to your enquiry and discuss your work. Your information will not be sold or shared with third parties.</p>
+    <p>This portfolio website does not store personal information from visitors. If you send a message through the contact form, your message is sent to my email, and I will only use the details you share to reply to your enquiry and discuss your work. Your information will not be sold or shared with third parties.</p>
   </div>
 </section>
 </main>
